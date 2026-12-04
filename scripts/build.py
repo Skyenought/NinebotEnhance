@@ -86,7 +86,7 @@ def main():
         jar=work/'program.jar'
         with zipfile.ZipFile(jar,'w',zipfile.ZIP_DEFLATED) as archive:
             for p in sorted(classes.rglob('*.class')):archive.write(p,p.relative_to(classes).as_posix())
-        run([tool(jdk/'bin','java'),'-cp',bt/'lib/d8.jar','com.android.tools.r8.D8','--release','--min-api','34','--lib',android,
+        run([tool(jdk/'bin','java'),'-cp',bt/'lib/d8.jar','com.android.tools.r8.D8','--release','--min-api','33','--lib',android,
              '--classpath',compile_only[0],'--classpath',compile_only[1],'--output',dex,jar]+runtime,records)
         unsigned=work/'unsigned.apk';shutil.copyfile(work/'base.apk',unsigned)
         resources=ROOT/'app/src/main/resources'
